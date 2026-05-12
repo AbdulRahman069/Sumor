@@ -28,7 +28,7 @@ export default function AdminLoginPage() {
 
       if (res.ok) {
         toast.success('Welcome back!');
-        router.push('/admin/dashboard');
+		window.location.href = '/admin/dashboard';
       } else {
         const err = await res.json();
         toast.error(err.message || 'Invalid credentials');
