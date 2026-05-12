@@ -1,0 +1,16 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install && npx prisma generate",
+  "env": {
+    "DATABASE_URL": "@sumor-database-url",
+    "JWT_SECRET": "@sumor-jwt-secret",
+    "S3_ACCESS_KEY_ID": "@sumor-s3-access-key",
+    "S3_SECRET_ACCESS_KEY": "@sumor-s3-secret-key",
+    "S3_BUCKET_NAME": "@sumor-s3-bucket",
+    "S3_REGION": "@sumor-s3-region",
+    "NEXT_PUBLIC_S3_BASE_URL": "@sumor-s3-base-url",
+    "NEXT_PUBLIC_APP_URL": "@sumor-app-url"
+  }
+}
