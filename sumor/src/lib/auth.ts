@@ -2,6 +2,7 @@
 import { SignJWT, jwtVerify } from 'jose';
 import { cookies } from 'next/headers';
 import { NextRequest } from 'next/server';
+import type { JWTPayload as JosePayload } from 'jose';
 
 const JWT_SECRET = new TextEncoder().encode(
   process.env.JWT_SECRET || 'fallback-secret-change-in-production-min-32'
@@ -9,7 +10,7 @@ const JWT_SECRET = new TextEncoder().encode(
 
 const COOKIE_NAME = 'sumor-admin-token';
 
-export interface JWTPayload {
+export interface JWTPayload extends JosePayload {
   userId: string;
   email: string;
   role: string;

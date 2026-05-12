@@ -1,7 +1,7 @@
 'use client';
 // src/app/admin/services/page.tsx
 import { useState, useEffect } from 'react';
-import { Plus, Edit2, Trash2, X, Save, GripVertical } from 'lucide-react';
+import { Plus, Edit2, Trash2, X, Save, GripVertical, Camera  } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { serviceSchema, type ServiceFormData } from '@/lib/validations';
@@ -11,7 +11,6 @@ interface Service {
   id: string;
   title: string;
   description: string;
-  price: string | null;
   images: string[];
   order: number;
 }
@@ -69,7 +68,6 @@ export default function AdminServicesPage() {
   const handleEdit = (service: Service) => {
     setValue('title', service.title);
     setValue('description', service.description);
-    setValue('price', service.price || '');
     setValue('images', service.images);
     setValue('order', service.order);
     setEditingId(service.id);
@@ -128,10 +126,6 @@ export default function AdminServicesPage() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs uppercase tracking-widest text-stone-500 mb-2">Price (Optional)</label>
-                  <input {...register('price')} className="w-full px-4 py-3 border border-stone-200 text-sm focus:outline-none focus:border-gold-500" placeholder="Starting from ₹25,000" />
-                </div>
-                <div>
                   <label className="block text-xs uppercase tracking-widest text-stone-500 mb-2">Display Order</label>
                   <input {...register('order', { valueAsNumber: true })} type="number" className="w-full px-4 py-3 border border-stone-200 text-sm focus:outline-none focus:border-gold-500" />
                 </div>
@@ -165,9 +159,6 @@ export default function AdminServicesPage() {
                   <div>
                     <h3 className="font-serif text-lg text-charcoal">{service.title}</h3>
                     <p className="text-stone-500 text-sm mt-1 line-clamp-2">{service.description}</p>
-                    {service.price && (
-                      <span className="text-gold-600 text-xs font-sans mt-2 block">{service.price}</span>
-                    )}
                   </div>
                   <div className="flex gap-2 shrink-0">
                     <button

@@ -1,7 +1,7 @@
 'use client';
 // src/app/admin/slides/page.tsx
 import { useState, useEffect } from 'react';
-import { Plus, Edit2, Trash2, X, Save, Eye, EyeOff, Image as ImageIcon, Film, Gif } from 'lucide-react';
+import { Plus, Edit2, Trash2, X, Save, Eye, EyeOff, Image as ImageIcon, Film } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import Image from 'next/image';
 import toast from 'react-hot-toast';
